@@ -23,7 +23,8 @@ class Settings:
             self.ollama_model = os.getenv("OLLAMA_MODEL", "llama3")
 
         self.chroma_path = os.getenv("CHROMA_PATH", "./chromaDB")
-        self.mcp_base_url = os.getenv("MCP_BASE_URL", "http://api.strangeway.life")
+        self.mcp_base_url = os.getenv("MCP_BASE_URL", "").strip()
+        self.memory_db_path = os.getenv("MEMORY_DB_PATH", "./data/memories.sqlite3")
         self.ollama_keep_alive = os.getenv("OLLAMA_KEEP_ALIVE", "24h")
         self.ollama_timeout_seconds = int(os.getenv("OLLAMA_TIMEOUT_SECONDS", "300"))
         cors_origins = os.getenv(

@@ -7,6 +7,8 @@ from config import settings
 
 
 def _fetch_mcp(path: str) -> dict:
+    if not settings.mcp_base_url:
+        raise HTTPException(status_code=503, detail="MCP_BASE_URL is not configured")
     url = f"{settings.mcp_base_url.rstrip('/')}{path}"
     try:
         req_obj = request.Request(url=url, method="GET")
